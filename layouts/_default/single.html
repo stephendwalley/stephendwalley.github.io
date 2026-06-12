@@ -1,0 +1,39 @@
+{{ define "main" }}
+  <article class="article h-entry">
+    <header class="article-header">
+      <p class="eyebrow">Research note</p>
+      <h1 class="p-name">{{ .Title }}</h1>
+      {{ with .Description }}<p class="article-description p-summary">{{ . }}</p>{{ end }}
+      <div class="article-meta">
+        <time class="dt-published" datetime="{{ .Date.Format `2006-01-02` }}">
+          {{ .Date.Format "2 January 2006" }}
+        </time>
+        {{ with .ReadingTime }}<span>{{ . }} min read</span>{{ end }}
+      </div>
+      {{ partial "tags.html" . }}
+    </header>
+
+    <div class="article-body e-content">
+      {{ .Content }}
+    </div>
+
+    <nav class="post-navigation" aria-label="Adjacent posts">
+      <div>
+        {{ with .PrevInSection }}
+          <span>Previous</span>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ end }}
+      </div>
+      <div class="post-navigation-next">
+        {{ with .NextInSection }}
+          <span>Next</span>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ end }}
+      </div>
+    </nav>
+
+    {{ if ne .Params.comments false }}
+      {{ partial "comments.html" . }}
+    {{ end }}
+  </article>
+{{ end }}

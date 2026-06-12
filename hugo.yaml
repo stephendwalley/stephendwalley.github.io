@@ -1,0 +1,71 @@
+baseURL: https://stephendwalley.github.io/
+locale: en-US
+title: Stephen Walley
+timeZone: Etc/UTC
+enableRobotsTXT: true
+enableGitInfo: false
+
+pagination:
+  pagerSize: 10
+
+taxonomies:
+  tag: tags
+
+permalinks:
+  posts: /posts/:slug/
+
+outputs:
+  home:
+    - HTML
+    - RSS
+  section:
+    - HTML
+    - RSS
+  taxonomy:
+    - HTML
+    - RSS
+  term:
+    - HTML
+    - RSS
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+    lineNos: false
+    style: github
+
+caches:
+  images:
+    dir: :cacheDir/images
+
+params:
+  description: Notes on deep learning research, experiments, and papers.
+  author:
+    name: Stephen Walley
+    description: Deep learning researcher writing about models, experiments, and the ideas behind them.
+  links:
+    github: https://github.com/stephendwalley
+    scholar: ""
+    email: ""
+  katexVersion: 0.16.47
+  giscus:
+    enabled: true
+    repo: stephendwalley/stephendwalley.github.io
+    repoId: "R_kgDOS4faNQ"
+    category: Announcements
+    categoryId: "DIC_kwDOS4faNc4C_AsF"
+
+menus:
+  main:
+    - name: Posts
+      pageRef: /posts
+      weight: 10
+    - name: Archive
+      pageRef: /archive
+      weight: 20
+    - name: Tags
+      pageRef: /tags
+      weight: 30

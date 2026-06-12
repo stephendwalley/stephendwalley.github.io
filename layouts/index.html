@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <section class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">{{ site.Params.author.name }}</h1>
+    <p>{{ site.Params.author.description }}</p>
+    {{ partial "profile-links.html" . }}
+  </section>
+
+  <section class="recent-posts" aria-labelledby="recent-title">
+    <div class="section-heading">
+      <h2 id="recent-title">Recent posts</h2>
+      <a href="{{ `/archive/` | relURL }}">Archive</a>
+    </div>
+    {{ $posts := where site.RegularPages "Section" "posts" }}
+    {{ if $posts }}
+      <ol class="post-list">
+        {{ range first 8 $posts.ByDate.Reverse }}
+          {{ partial "post-summary.html" . }}
+        {{ end }}
+      </ol>
+    {{ else }}
+      <p class="empty-state">Research notes will appear here.</p>
+    {{ end }}
+  </section>
+{{ end }}

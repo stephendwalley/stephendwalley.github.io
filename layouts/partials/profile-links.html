@@ -1,0 +1,8 @@
+{{ $links := site.Params.links }}
+{{ if or $links.github $links.scholar $links.email }}
+  <ul class="profile-links" aria-label="Profiles and contact">
+    {{ with $links.github }}<li><a rel="me" href="{{ . }}">GitHub</a></li>{{ end }}
+    {{ with $links.scholar }}<li><a rel="me" href="{{ . }}">Google Scholar</a></li>{{ end }}
+    {{ with $links.email }}<li><a rel="me" href="mailto:{{ . }}">Email</a></li>{{ end }}
+  </ul>
+{{ end }}
